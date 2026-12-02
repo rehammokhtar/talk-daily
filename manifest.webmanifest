@@ -1,0 +1,18 @@
+{
+  "id": "./index.html",
+  "name": "Talk Daily — English Practice",
+  "short_name": "Talk Daily",
+  "description": "تدريب يومي على الاستماع والتحدث بالإنجليزية للشغل والحياة اليومية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d3bdb",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
