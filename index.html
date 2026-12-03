@@ -377,7 +377,7 @@ select.t{font:inherit;font-size:16px;width:100%;padding:12px;border-radius:12px;
       <option value="groq">Groq (سريع · راجعي الأسعار)</option>
       <option value="openrouter">OpenRouter (فيه موديلات مجانية كتير)</option>
       <option value="custom">أي AI تاني متوافق مع OpenAI</option>
-      <option value="chatgpt">ChatGPT (من غير API key)</option>
+      <option value="chatgpt" disabled>ChatGPT (غير متاح في النسخة المنشورة)</option>
       <option value="openai">OpenAI API (ChatGPT)</option>
       <option value="none">من غير AI</option>
     </select>
@@ -643,8 +643,9 @@ const AIP={
   openai:{model:"gpt-6-luna",how:'<ol><li>اعملي API key من <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">صفحة مفاتيح OpenAI</a>.</li><li>حطيه في متغير الخادم <b dir="ltr">OPENAI_API_KEY</b> وشغّلي <b dir="ltr">server.mjs</b>؛ ماتحطيش المفتاح هنا.</li><li>دوسي "احفظي وجربي". استخدام الـAPI بيتحاسب لوحده عن اشتراك ChatGPT.</li></ol>'},
   none:{model:"",how:"التطبيق هيشتغل من غير محادثة AI ومن غير تقييم. كل الألعاب والسمع والنطق والمراجعة شغالين عادي."}
 };
-let AI={p:"chatgpt",key:"",model:"",url:"",openAIToken:""};
+let AI={p:"none",key:"",model:"",url:"",openAIToken:""};
 try{AI=Object.assign(AI,JSON.parse(localStorage.getItem("talkdaily_ai")||"{}"))}catch(e){}
+if(AI.p==="chatgpt")AI.p="none";
 if(AI.p==="groq"&&(!AI.model||AI.model==="llama-3.3-70b-versatile"))AI.model="openai/gpt-oss-120b";
 function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},6000)}
 function aiErr(e){const c=e&&e.code;toast(c==="no_key"?"الميزة دي محتاجة مفتاح AI. افتحي ⚙️ الإعدادات وحطيه.":c==="bad_key"?"Google رفض مفتاح Gemini. اتأكدي إنه نشط ومن AI Studio.":c==="gemini_access"?"Google رفض الوصول للمشروع (HTTP "+e.status+"). راجعي صلاحيات Gemini API في AI Studio.":c==="gemini_unavailable"?"خدمة Gemini مشغولة مؤقتًا (503). استني شوية وجربي تاني.":c==="gemini_request"?"Gemini رفض الطلب (HTTP "+e.status+"). راجعي المفتاح والموديل وإعدادات المشروع.":c==="bad_app_token"?"رمز الوصول للخادم مش صحيح.":c==="server_not_configured"?"الخادم لسه محتاج مفتاح OpenAI في OPENAI_API_KEY.":c==="chatgpt_not_connected"?"دوسي Continue with ChatGPT في الإعدادات الأول.":c==="chatgpt_reconnect"?"جلسة ChatGPT انتهت. سجّلي الدخول تاني من الإعدادات.":c==="chatgpt_plan_limit"?"وصلتي لحد الاستخدام المسموح. راجعي إدارة استخدام ChatGPT.":c==="chatgpt_stream_failed"?"ChatGPT ماكملش الرد. جربي تاني بعد شوية.":c==="rate_limited"?"وصلتي للحد المسموح دلوقتي. استني شوية وجربي تاني.":c==="bad_model"?"الموديل ده مش متاح. غيّريه في ⚙️ الإعدادات.":"فشل الاتصال بخدمة الـAI. راجعي الإنترنت أو إعدادات الخادم.")}
